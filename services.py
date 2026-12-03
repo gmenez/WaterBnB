@@ -34,8 +34,7 @@ def create_mongodb(app):
     """
     print(app.config["MONGO_URI"])
     #client = MongoClient(app.config["MONGO_URI"],serverSelectionTimeoutMS=5000)
-#old    client = MongoClient("mongodb+srv://visitor:doliprane@cluster0.x0zyf.mongodb.net/?retryWrites=true&w=majority", serverSelectionTimeoutMS=5000)
-    client = MongoClient("mongodb://visitor:doliprane@cluster0-shard-00-00.x0zyf.mongodb.net:27017,cluster0-shard-00-01.x0zyf.mongodb.net:27017,cluster0-shard-00-02.x0zyf.mongodb.net:27017/?ssl=true&replicaSet=Cluster0-shard-0&authSource=admin", serverSelectionTimeoutMS=5000)
+    client = MongoClient("mongodb+srv://visitor:doliprane@cluster0.x0zyf.mongodb.net/", serverSelectionTimeoutMS=5000)
 
     try:
         """

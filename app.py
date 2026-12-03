@@ -21,7 +21,7 @@ from pymongo import MongoClient
 ADMIN=False # Faut etre ADMIN/mongo pour ecrire dans la base
 #client = MongoClient("mongodb+srv://menez:l3tkwuf8fyXRv0op@cluster0.x0zyf.mongodb.net/?retryWrites=true&w=majority")
 #client = MongoClient("mongodb+srv://logincfsujet:pwdcfsujet@cluster0.x0zyf.mongodb.net/?retryWrites=true&w=majority")
-client = MongoClient("mongodb+srv://visitor:doliprane@cluster0.x0zyf.mongodb.net/?retryWrites=true&w=majority")
+client = MongoClient("mongodb+srv://visitor:doliprane@cluster0.x0zyf.mongodb.net/")
 
 #-----------------------------------------------------------------------------
 # Looking for "WaterBnB" database in the cluster
