@@ -200,7 +200,7 @@ if __name__ == "__main__":
     app = create_app(config=config.GuestConfig) # => on utilise visitor/doliprane dans config.py
     #app = create_app(config=config.ProductionConfig) # => on utilise les secrets dans Render
 
-    app.run(debug=False) #The default value of PORT is 10000 for all Render web services
+    app.run(debug=False, port=10000) #The default value of PORT is 10000 for all Render web services
 
     # only en local .. pour tester
     #app.run(host='127.0.0.1', port=5000)

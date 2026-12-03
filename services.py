@@ -28,10 +28,10 @@ def create_mongodb(app):
 
     """
     print(app.config["MONGO_URI"])
-    #client = MongoClient(app.config["MONGO_URI"])
+    #client = MongoClient(app.config["MONGO_URI"],serverSelectionTimeoutMS=5000)
     #client = MongoClient("mongodb+srv://menez:l3tkwuf8fyXRv0op@cluster0.x0zyf.mongodb.net/?retryWrites=true&w=majority")
     #client = MongoClient("mongodb+srv://logincfsujet:pwdcfsujet@cluster0.x0zyf.mongodb.net/?retryWrites=true&w=majority")
-    client = MongoClient("mongodb+srv://visitor:doliprane@cluster0.x0zyf.mongodb.net/?retryWrites=true&w=majority")
+    client = MongoClient("mongodb+srv://visitor:doliprane@cluster0.x0zyf.mongodb.net/?retryWrites=true&w=majority", serverSelectionTimeoutMS=5000)
 
     try:
         """
