@@ -42,7 +42,7 @@ collnames = db.list_collection_names()
 if collname in collnames: 
     print(f"{collname} is there!")
 else:
-    print(f"YOU HAVE to CREATE the {collname} collection !\n")
+    print(f"YOU HAVE to CCREATE the {collname} collection !\n")
     
 userscollection = db.users
 
