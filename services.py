@@ -4,9 +4,7 @@ les connexions sont créées séparément des routes Flask.
 """
 from pymongo import MongoClient
 from pymongo.errors import PyMongoError, ServerSelectionTimeoutError
-
 from flask_mqtt import Mqtt
-
 
 
 def create_mongodb(app):
@@ -29,20 +27,15 @@ def create_mongodb(app):
     est inaccessible !
 
     """
-    client = MongoClient(
-        app.config["MONGO_URI"],
-        serverSelectionTimeoutMS=5000
-    )
+    print(app.config["MONGO_URI"])
+    client = MongoClient(app.config["MONGO_URI"])
     #client = MongoClient("mongodb+srv://menez:l3tkwuf8fyXRv0op@cluster0.x0zyf.mongodb.net/?retryWrites=true&w=majority")
     #client = MongoClient("mongodb+srv://logincfsujet:pwdcfsujet@cluster0.x0zyf.mongodb.net/?retryWrites=true&w=majority")
     #client = MongoClient("mongodb+srv://visitor:doliprane@cluster0.x0zyf.mongodb.net/?retryWrites=true&w=majority")
-    #DkeIb1oX4zqNWEzV
 
     try:
-        #
         """
         Du coup vérification effective de la connexion :
-
         X.X.X.("ping") est une commande MongoDB qui permet de vérifier que le serveur répond.
 
         Elle présente plusieurs avantages :

@@ -1,10 +1,8 @@
 from flask import Flask, request, jsonify, session
-from flask import render_template
-#https://python-adv-web-apps.readthedocs.io/en/latest/flask.html
+from flask import render_template #Pour une page de presentation du service  : https://python-adv-web-apps.readthedocs.io/en/latest/flask.html
+from flask_pymongo import PyMongo
+from pymongo import MongoClient
 
-#https://www.emqx.com/en/blog/how-to-use-mqtt-in-flask
-
-#Pour une page de presentation du service  : https://python-adv-web-apps.readthedocs.io/en/latest/flask.html
 import csv
 import config 
 import services 
@@ -73,11 +71,11 @@ def create_app(config, users_collection=None, mqtt_publisher=None):
 
     # -----------------------------------------
     # Initialisation des services
-
     if app.config["TESTING"]:
         # En mode test, les services Fake sont injectés par les paramètres
         if users_collection is None or mqtt_publisher is None:
             raise ValueError("Services de test manquants")
+
     else: # En production ou en guest, connexions réelles
         # à MongodB
         users_collection = services.create_mongodb(app)
@@ -86,32 +84,32 @@ def create_app(config, users_collection=None, mqtt_publisher=None):
         mqtt_client = services.create_mqtt(app)
         mqtt_publisher = mqtt_client
         topicname = "uca/iot/piscine"
+
+    # -----------------------------------------
+    # Callback MQTT 
+    @mqtt_client.on_connect()
+    def handle_connect(client, userdata, flags, rc):
+        if rc == 0:
+            print("Connected successfully")
+            mqtt_client.subscribe(topicname) # subscribe topic
+        else:
+            print("Bad connection:", rc)
+
+    @mqtt_client.on_message()
+    def handle_message(client, userdata, msg):        
+        print("Received:", msg.topic, msg.payload)
+        global topicname
+    
+        print(f'Received message on topic: {msg.topic}') 
         
-        # Callback MQTT -----------------
-        @mqtt_client.on_connect()
-        def handle_connect(client, userdata, flags, rc):
-            if rc == 0:
-                print("Connected successfully")
-                mqtt_client.subscribe(topicname) # subscribe topic
-            else:
-                print("Bad connection:", rc)
-
-        @mqtt_client.on_message()
-        def handle_message(client, userdata, msg):
+        if (msg.topic == topicname) : # cf https://stackoverflow.com/questions/63580034/paho-updating-userdata-from-on-message-callback
+            decoded_message =str(msg.payload.decode("utf-8"))
+            #print("\ndecoded message received = {}".format(decoded_message))
+            dic =json.loads(decoded_message) # from string to dict
+            print("\n Dictionnary  received = {}".format(dic))
             
-            print("Received:", msg.topic, msg.payload)
-            global topicname
-    
-            print(f'Received message on topic: {msg.topic}') 
-    
-            if (msg.topic == topicname) : # cf https://stackoverflow.com/questions/63580034/paho-updating-userdata-from-on-message-callback
-                decoded_message =str(msg.payload.decode("utf-8"))
-                #print("\ndecoded message received = {}".format(decoded_message))
-                dic =json.loads(decoded_message) # from string to dict
-                print("\n Dictionnary  received = {}".format(dic))
-
-                who = dic["info"]["ident"] # Qui a publié ?
-                t = dic["status"]["temperature"] # Quelle température ?
+            who = dic["info"]["ident"] # Qui a publié ?
+            t = dic["status"]["temperature"] # Quelle température ?
                 
     # -----------------------------------------
     # Routes Flask

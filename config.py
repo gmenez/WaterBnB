@@ -16,11 +16,12 @@ class ProductionConfig:
     TESTING = False
     SECRET_KEY = os.getenv("SECRET_KEY")
     MONGO_URI = os.getenv("MONGO_URI")
+    """
     if not SECRET_KEY:
         raise RuntimeError("La variable SECRET_KEY n'est pas définie")
     if not MONGO_URI:
         raise RuntimeError("La variable MONGO_URI n'est pas définie")
-
+    """
     
     MQTT_BROKER_URL = "test.mosquitto.org"
     MQTT_BROKER_PORT = 1883
