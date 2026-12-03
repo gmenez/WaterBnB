@@ -7,12 +7,12 @@ from pymongo.errors import PyMongoError, ServerSelectionTimeoutError
 from flask_mqtt import Mqtt
 
 
-def create_mongodb(app):
+def create_mongodbtest(app):
     client = MongoClient("mongodb+srv://visitor:doliprane@cluster0.x0zyf.mongodb.net/?retryWrites=true&w=majority", serverSelectionTimeoutMS=5000)
     client.admin.command("ping") 
     print("MongoDB connection OK \n")
      
-def create_mongodb1(app):
+def create_mongodb(app):
     """
     Initialisation :  Mongo DataBase
     """
@@ -34,9 +34,8 @@ def create_mongodb1(app):
     """
     print(app.config["MONGO_URI"])
     #client = MongoClient(app.config["MONGO_URI"],serverSelectionTimeoutMS=5000)
-    #client = MongoClient("mongodb+srv://menez:l3tkwuf8fyXRv0op@cluster0.x0zyf.mongodb.net/?retryWrites=true&w=majority")
-    #client = MongoClient("mongodb+srv://logincfsujet:pwdcfsujet@cluster0.x0zyf.mongodb.net/?retryWrites=true&w=majority")
-    client = MongoClient("mongodb+srv://visitor:doliprane@cluster0.x0zyf.mongodb.net/?retryWrites=true&w=majority", serverSelectionTimeoutMS=5000)
+#old    client = MongoClient("mongodb+srv://visitor:doliprane@cluster0.x0zyf.mongodb.net/?retryWrites=true&w=majority", serverSelectionTimeoutMS=5000)
+    client = MongoClient("mongodb://visitor:doliprane@cluster0-shard-00-00.x0zyf.mongodb.net:27017,cluster0-shard-00-01.x0zyf.mongodb.net:27017,cluster0-shard-00-02.x0zyf.mongodb.net:27017/?ssl=true&replicaSet=Cluster0-shard-0&authSource=admin", serverSelectionTimeoutMS=5000)
 
     try:
         """
