@@ -193,11 +193,11 @@ def create_app(config, users_collection=None, mqtt_publisher=None):
 # -----------------------------------------
 # Démarrage direct cette en mode production (avec les vrais services Mongo et Mqtt)
 
-# Gunicorn app:app
+# Gunicorn app:app => app ne peut pas etre dans le if main !
 
  # on peut aussi deployer sur render
-app = create_app(config=config.GuestConfig) # => on utilise visitor/doliprane dans config.py
-#app = create_app(config=config.ProductionConfig) # => on utilise les secrets dans Render
+#app = create_app(config=config.GuestConfig) # => on utilise visitor/doliprane dans config.py
+app = create_app(config=config.ProductionConfig) # => on utilise les secrets dans Render mais on a plus de droit 
 
 if __name__ == "__main__":
     # on peut lancer en local  uv run python app.py

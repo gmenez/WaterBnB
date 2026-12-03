@@ -5,12 +5,6 @@ les connexions sont créées séparément des routes Flask.
 from pymongo import MongoClient
 from pymongo.errors import PyMongoError, ServerSelectionTimeoutError
 from flask_mqtt import Mqtt
-
-
-def create_mongodbtest(app):
-    client = MongoClient("mongodb+srv://visitor:doliprane@cluster0.x0zyf.mongodb.net/?retryWrites=true&w=majority", serverSelectionTimeoutMS=5000)
-    client.admin.command("ping") 
-    print("MongoDB connection OK \n")
      
 def create_mongodb(app):
     """
@@ -33,8 +27,8 @@ def create_mongodb(app):
 
     """
     print(app.config["MONGO_URI"])
-    #client = MongoClient(app.config["MONGO_URI"],serverSelectionTimeoutMS=5000)
-    client = MongoClient("mongodb+srv://visitor:doliprane@cluster0.x0zyf.mongodb.net/", serverSelectionTimeoutMS=5000)
+    client = MongoClient(app.config["MONGO_URI"],serverSelectionTimeoutMS=5000)
+    #client = MongoClient("mongodb+srv://visitor:doliprane@cluster0.x0zyf.mongodb.net/", serverSelectionTimeoutMS=5000)
 
     try:
         """
