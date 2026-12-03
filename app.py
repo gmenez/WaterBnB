@@ -193,14 +193,16 @@ def create_app(config, users_collection=None, mqtt_publisher=None):
 # -----------------------------------------
 # Démarrage direct cette en mode production (avec les vrais services Mongo et Mqtt)
 
-if __name__ == "__main__":
+# Gunicorn app:app
 
+ # on peut aussi deployer sur render
+app = create_app(config=config.GuestConfig) # => on utilise visitor/doliprane dans config.py
+#app = create_app(config=config.ProductionConfig) # => on utilise les secrets dans Render
+
+if __name__ == "__main__":
     # on peut lancer en local  uv run python app.py
-    # on peut aussi deployer sur render
+   
     # -----------------------------------------
-    app = create_app(config=config.GuestConfig) # => on utilise visitor/doliprane dans config.py
-    #app = create_app(config=config.ProductionConfig) # => on utilise les secrets dans Render
-    
     app.run(debug=False, port=10000) #The default value of PORT is 10000 for all Render web services
 
     # only en local .. pour tester
