@@ -1,14 +1,11 @@
 """
 C'est ici que l'on initialise les connexions externes.
-
 les connexions sont créées séparément des routes Flask.
-
 """
 from pymongo import MongoClient
 from pymongo.errors import PyMongoError, ServerSelectionTimeoutError
 
 from flask_mqtt import Mqtt
-
 
 
 
@@ -53,7 +50,6 @@ def create_mongodb(app):
         - Elle ne nécessite pas de droits d'administration sur les bases.
         - Elle évite de confondre création du client et connexion effective.
         """
-
         client.admin.command("ping") 
         print("MongoDB connection OK")
 
