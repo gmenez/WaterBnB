@@ -9,8 +9,8 @@ from flask_mqtt import Mqtt
 
 def create_mongodb(app):
     client = MongoClient("mongodb+srv://visitor:doliprane@cluster0.x0zyf.mongodb.net/?retryWrites=true&w=majority", serverSelectionTimeoutMS=5000)
-     client.admin.command("ping") 
-     print("MongoDB connection OK")
+    client.admin.command("ping") 
+    print("MongoDB connection OK \n")
      
 def create_mongodb1(app):
     """
@@ -64,7 +64,6 @@ def create_mongodb1(app):
 
         Dans ce cas, le ping fonctionnera alors que list_database_names() échouera.
         """
-        
         if dbname in dbnames:
             print(f"{dbname} is there!")
         else:
