@@ -40,7 +40,6 @@ def create_app(config, users_collection=None, mqtt_publisher=None):
     Pourquoi cette approche est intéressante ?
 
     Elle permet de conserver exactement les mêmes routes Flask, mais de changer leur environnement d'exécution.
-    
     C'est le principe de l'***injection de dépendances par configuration.***
     
     On peut représenter cela ainsi :
