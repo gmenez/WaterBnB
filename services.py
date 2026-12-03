@@ -8,6 +8,11 @@ from flask_mqtt import Mqtt
 
 
 def create_mongodb(app):
+    client = MongoClient("mongodb+srv://visitor:doliprane@cluster0.x0zyf.mongodb.net/?retryWrites=true&w=majority", serverSelectionTimeoutMS=5000)
+     client.admin.command("ping") 
+     print("MongoDB connection OK")
+     
+def create_mongodb1(app):
     """
     Initialisation :  Mongo DataBase
     """
@@ -49,7 +54,7 @@ def create_mongodb(app):
         # Vérification de la base=  Looking for "WaterBnB" database in the cluster
         #https://stackoverflow.com/questions/32438661/check-database-exists-in-mongodb-using-pymongo
         dbname = "WaterBnB"
-        #dbnames = client.list_database_names() # ne crée pas la base si elle n'existe pas
+        dbnames = client.list_database_names() # ne crée pas la base si elle n'existe pas
 
         """
         list_database_names() nécessite des permissions
@@ -59,13 +64,12 @@ def create_mongodb(app):
 
         Dans ce cas, le ping fonctionnera alors que list_database_names() échouera.
         """
-        """
+        
         if dbname in dbnames:
             print(f"{dbname} is there!")
         else:
             print(f"YOU HAVE to CREATE the db: {dbname} !")
-        """
-
+        
         db = client[dbname]
         
         # -----------------------------------------
